@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SUN CHESS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Start Screen -->
+<div class="screen" id="startScreen">
+  <div class="logo-box">
+    <div class="custom-logo">
+      <!-- 1. START SCREEN LOGO - YOUR IMAGE -->
+      <div class="start-logo-circle">
+        <img src="https://www.icfitnessclub.com/wp-content/uploads/2024/02/wcsc-logo-01.webp" 
+             alt="Sun Chess Logo" 
+             class="logo-img">
+      </div>
+      <!-- <span>SUN CHESS</span> -->
+    </div>
+  </div>
+  <h1>SUN CHESS</h1>
+  <p>Realistic Chess Experience</p>
+  <button onclick="startGame('ai')">
+    <i class="fas fa-robot"></i> Solo Play (vs AI)
+  </button>
+  <button onclick="startGame('2p')">
+    <i class="fas fa-users"></i> 2 Players
+  </button>
+</div>
+
+<!-- Game Screen -->
+<div class="game" id="game">
+  <!-- 2. LEFT TOP LOGO - YOUR IMAGE -->
+  <div class="left-logo">
+    <div class="left-logo-circle">
+      <img src="https://www.icfitnessclub.com/wp-content/uploads/2024/02/wcsc-logo-01.webp" 
+           alt="Chess Logo" 
+           class="logo-img">
+    </div>
+    <span>SUN CHESS</span>
+  </div>
+  
+  <div class="game-content">
+    <div class="board-container">
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="panel">
+      <!-- 3. TIMER BOX LOGO - UNCHANGED (FontAwesome) -->
+      <h2>
+        <i class="fas fa-chess-knight"></i>
+        SUN CHESS
+      </h2>
+      
+      <div class="panel-content">
+        <!-- Points -->
+        <div class="points">
+          <div class="point-item">
+            <span class="point-label">
+              <i class="fas fa-chess-king white-icon"></i>
+              White:
+            </span>
+            <span class="point-value" id="whitePoints">0</span>
+          </div>
+          <div class="point-item">
+            <span class="point-label">
+              <i class="fas fa-chess-king black-icon"></i>
+              Black:
+            </span>
+            <span class="point-value" id="blackPoints">0</span>
+          </div>
+        </div>
+        
+        <!-- Timers -->
+        <div class="timer" id="whiteTimer">
+          <i class="fas fa-clock white-icon"></i> White: 05:00
+        </div>
+        <div class="timer" id="blackTimer">
+          <i class="fas fa-clock black-icon"></i> Black: 05:00
+        </div>
+        
+        <!-- Turn -->
+        <div class="turn" id="turn">
+          <i class="fas fa-arrow-right"></i> Turn: White
+        </div>
+        
+        <!-- Status -->
+        <div class="status" id="status">Game in progress</div>
+      </div>
+      
+      <!-- Buttons -->
+      <div class="buttons-container">
+        <button onclick="resetGame()">
+          <i class="fas fa-redo"></i> Restart
+        </button>
+        <button onclick="undoMove()" id="undoBtn">
+          <i class="fas fa-undo"></i> Undo
+        </button>
+        <button onclick="goToStartScreen()" id="homeBtn">
+          <i class="fas fa-home"></i> Main Menu
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Promotion Modal -->
+<div id="promotionModal" class="modal">
+  <div class="modal-content">
+    <h3>
+      <i class="fas fa-chess-pawn"></i>
+      Promote Pawn to:
+    </h3>
+    <div class="promotion-options">
+      <div onclick="choosePromotion('Q')" data-value="9">
+        <i class="fas fa-chess-queen"></i> Queen (9)
+      </div>
+      <div onclick="choosePromotion('R')" data-value="5">
+        <i class="fas fa-chess-rook"></i> Rook (5)
+      </div>
+      <div onclick="choosePromotion('B')" data-value="3">
+        <i class="fas fa-chess-bishop"></i> Bishop (3)
+      </div>
+      <div onclick="choosePromotion('N')" data-value="3">
+        <i class="fas fa-chess-knight"></i> Knight (3)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
